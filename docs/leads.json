@@ -1,1 +1,210 @@
-{"updated": null, "leads": []}
+{
+ "updated": "2026-12-18T06:04+00:00",
+ "leads": [
+  {
+   "id": "sam-e704ad0e70e54c5bae3a06df7251d4d0",
+   "title": "FRAMING ALUMINUM",
+   "agency": "Dept Of Defense \u00b7 Dla Maritime - Puget Sound",
+   "place": "Bremerton, WA",
+   "source": "SAM.gov",
+   "group": "Federal",
+   "trades": [
+    "Woodwork"
+   ],
+   "noticeType": "Solicitation",
+   "setAside": "Small Business Set Aside - Total",
+   "posted": "2026-12-03",
+   "deadline": "2026-12-04",
+   "link": "https://sam.gov/workspace/contract/opp/e704ad0e70e54c5bae3a06df7251d4d0/view",
+   "firstSeen": "2026-12-18"
+  },
+  {
+   "id": "sam-9a5ca4a2a653469ba58036eb4641439b",
+   "title": "FRAMING ALUMINUM",
+   "agency": "Dept Of Defense \u00b7 Dla Maritime - Puget Sound",
+   "place": "Bremerton, WA",
+   "source": "SAM.gov",
+   "group": "Federal",
+   "trades": [
+    "Woodwork"
+   ],
+   "noticeType": "Solicitation",
+   "setAside": "Small Business Set Aside - Total",
+   "posted": "2026-12-03",
+   "deadline": "2026-12-04",
+   "link": "https://sam.gov/workspace/contract/opp/9a5ca4a2a653469ba58036eb4641439b/view",
+   "firstSeen": "2026-12-18"
+  },
+  {
+   "id": "sam-adb98b0cc7644210b124fb1362908fb7",
+   "title": "Brand Name OEM \"American Industrial Hygiene Association\" - Proficiency Test, Environmental Lead Proficiency Analytical Testing Material in Paint (ELPAT)",
+   "agency": "Dept Of Defense \u00b7 Navsup Flt Log Ctr Puget Sound",
+   "place": "Washington",
+   "source": "SAM.gov",
+   "group": "Federal",
+   "trades": [
+    "Painting"
+   ],
+   "noticeType": "Sources Sought",
+   "setAside": "Small Business Set Aside - Total",
+   "posted": "2026-12-01",
+   "deadline": "2026-12-04",
+   "link": "https://sam.gov/workspace/contract/opp/adb98b0cc7644210b124fb1362908fb7/view",
+   "firstSeen": "2026-12-18"
+  },
+  {
+   "id": "sam-1af2e2f7024c433fa333dc71687939dc",
+   "title": "OEM Deck Crane Cable Reel Service Kits",
+   "agency": "Dept Of Defense \u00b7 Navsup Flt Log Ctr Puget Sound",
+   "place": "San Diego, CA",
+   "source": "SAM.gov",
+   "group": "Federal",
+   "trades": [
+    "Woodwork"
+   ],
+   "noticeType": "Solicitation",
+   "setAside": "No Set aside used",
+   "posted": "2026-12-07",
+   "deadline": "2026-12-08",
+   "link": "https://sam.gov/workspace/contract/opp/1af2e2f7024c433fa333dc71687939dc/view",
+   "firstSeen": "2026-12-18"
+  },
+  {
+   "id": "sam-80aacaee0db14b9bb63d48e84ddf120b",
+   "title": "PAINT SYSTEM",
+   "agency": "Dept Of Defense \u00b7 Dla Maritime - Puget Sound",
+   "place": "Bremerton, WA",
+   "source": "SAM.gov",
+   "group": "Federal",
+   "trades": [
+    "Painting"
+   ],
+   "noticeType": "Solicitation",
+   "setAside": "Small Business Set Aside - Total",
+   "posted": "2026-12-07",
+   "deadline": "2026-12-09",
+   "link": "https://sam.gov/workspace/contract/opp/80aacaee0db14b9bb63d48e84ddf120b/view",
+   "firstSeen": "2026-12-18"
+  },
+  {
+   "id": "sam-b3bafed471e94618b77cced983c4b801",
+   "title": "ROLLER CURTAIN DOOR REPLACEMENT PARTS",
+   "agency": "Dept Of Defense \u00b7 Navsup Flt Log Ctr Puget Sound",
+   "place": "San Diego, CA",
+   "source": "SAM.gov",
+   "group": "Federal",
+   "trades": [
+    "Woodwork"
+   ],
+   "noticeType": "Solicitation",
+   "setAside": "No Set aside used",
+   "posted": "2026-12-09",
+   "deadline": "2026-12-10",
+   "link": "https://sam.gov/workspace/contract/opp/b3bafed471e94618b77cced983c4b801/view",
+   "firstSeen": "2026-12-18"
+  },
+  {
+   "id": "sam-95b18d9aeb4f499ebc1881a66f6ab694",
+   "title": "Brand Name OEM \"American Industrial Hygiene Association\" - Proficiency Test, Environmental Lead Proficiency Analytical Testing Material in Paint (ELPAT)",
+   "agency": "Dept Of Defense \u00b7 Navsup Flt Log Ctr Puget Sound",
+   "place": "Washington",
+   "source": "SAM.gov",
+   "group": "Federal",
+   "trades": [
+    "Painting"
+   ],
+   "noticeType": "Solicitation",
+   "setAside": "Small Business Set Aside - Total",
+   "posted": "2026-12-10",
+   "deadline": "2026-12-14",
+   "link": "https://sam.gov/workspace/contract/opp/95b18d9aeb4f499ebc1881a66f6ab694/view",
+   "firstSeen": "2026-12-18"
+  },
+  {
+   "id": "sam-ce31e547b3374a2f99a9b3bfd7b15393",
+   "title": "Z--Pittsburgh, PA Window Film, Interior Painting, and",
+   "agency": "Commerce, Department Of \u00b7 Dept Of Commerce Noaa",
+   "place": "Moon Township, PA",
+   "source": "SAM.gov",
+   "group": "Federal",
+   "trades": [
+    "Painting"
+   ],
+   "noticeType": "Combined Synopsis/Solicitation",
+   "setAside": "Small Business Set Aside - Total",
+   "posted": "2026-12-15",
+   "deadline": "2026-12-16",
+   "link": "https://sam.gov/workspace/contract/opp/ce31e547b3374a2f99a9b3bfd7b15393/view",
+   "firstSeen": "2026-12-18"
+  },
+  {
+   "id": "sam-68ad9bb75ea640459c15d924e9ca1000",
+   "title": "Z--Interior Painting Natl Weather Service Mobile,AL",
+   "agency": "Commerce, Department Of \u00b7 Dept Of Commerce Noaa",
+   "place": "Washington",
+   "source": "SAM.gov",
+   "group": "Federal",
+   "trades": [
+    "Painting"
+   ],
+   "noticeType": "Combined Synopsis/Solicitation",
+   "setAside": "Small Business Set Aside - Total",
+   "posted": "2026-12-15",
+   "deadline": "2026-12-17",
+   "link": "https://sam.gov/workspace/contract/opp/68ad9bb75ea640459c15d924e9ca1000/view",
+   "firstSeen": "2026-12-18"
+  },
+  {
+   "id": "sam-fcd23cade08c4068baf9dc41fbb6a58d",
+   "title": "WOOD SCREWS",
+   "agency": "Dept Of Defense \u00b7 Navsup Flt Log Ctr Puget Sound",
+   "place": "Washington",
+   "source": "SAM.gov",
+   "group": "Federal",
+   "trades": [
+    "Woodwork"
+   ],
+   "noticeType": "Presolicitation",
+   "setAside": "Small Business Set Aside - Total",
+   "posted": "2026-12-17",
+   "deadline": "2026-12-31",
+   "link": "https://sam.gov/workspace/contract/opp/fcd23cade08c4068baf9dc41fbb6a58d/view",
+   "firstSeen": "2026-12-18"
+  },
+  {
+   "id": "sam-67ab6cc4ce47488f961bae83bafc7dc2",
+   "title": "PAINT/SANDING BOOTH, AIR SHOWER, & CABINET BLASTER MAINTENANCE",
+   "agency": "Dept Of Defense \u00b7 Fa4620  92 Cons Lgc",
+   "place": "Fairchild Afb, WA",
+   "source": "SAM.gov",
+   "group": "Federal",
+   "trades": [
+    "Painting",
+    "Woodwork"
+   ],
+   "noticeType": "Combined Synopsis/Solicitation",
+   "setAside": "Small Business Set Aside - Total",
+   "posted": "2026-12-11",
+   "deadline": "2027-01-06",
+   "link": "https://sam.gov/workspace/contract/opp/67ab6cc4ce47488f961bae83bafc7dc2/view",
+   "firstSeen": "2026-12-18"
+  },
+  {
+   "id": "sam-e5c0987c95744064a1635920693f367f",
+   "title": "OEM Allied Systems deck crane materials and supplies",
+   "agency": "Dept Of Defense \u00b7 Navsup Flt Log Ctr Puget Sound",
+   "place": "San Diego, CA",
+   "source": "SAM.gov",
+   "group": "Federal",
+   "trades": [
+    "Woodwork"
+   ],
+   "noticeType": "Solicitation",
+   "setAside": "No Set aside used",
+   "posted": "2026-12-09",
+   "deadline": "2027-12-15",
+   "link": "https://sam.gov/workspace/contract/opp/e5c0987c95744064a1635920693f367f/view",
+   "firstSeen": "2026-12-18"
+  }
+ ]
+}
