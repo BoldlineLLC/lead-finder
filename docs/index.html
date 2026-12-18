@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lead Finder</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Leads">
+<meta name="theme-color" content="#F6F6F3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root { --ink:#1A1A1A; --muted:#55554F; --line:#E2E2DC; --ground:#F6F6F3; --accent:#1D4ED8; --accent-dark:#1E3A8A; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font-family: Inter, system-ui, sans-serif; }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 28px 16px 48px; display: flex; flex-direction: column; gap: 20px; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  h1 { margin: 4px 0; font-size: clamp(24px, 4vw, 30px); letter-spacing: -.01em; }
+  .sub { font-size: 14px; color: var(--muted); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .stat-label { font-size: 13px; color: var(--muted); }
+  .stat-num { font-size: 28px; font-weight: 700; margin-top: 4px; }
+  .layout { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+  main { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  aside { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  .filters { display: flex; flex-direction: column; gap: 10px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .row-label { font-size: 13px; font-weight: 600; width: 64px; }
+  .chip { min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1px solid #C9C9C2; background: #fff; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+  .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .lead { display: flex; flex-direction: column; gap: 10px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 12px; font-weight: 500; padding: 3px 8px; border-radius: 6px; background: #EFEFEA; color: #3A3A35; }
+  .tag.src { background: #E8EEFC; color: var(--accent-dark); font-weight: 600; }
+  .tag.new { background: var(--ink); color: #fff; font-weight: 600; }
+  .lead-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  .lead h2 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35; }
+  .meta { font-size: 14px; color: var(--muted); margin-top: 4px; }
+  .facts { display: flex; gap: 20px; font-size: 14px; }
+  .facts span { display: block; }
+  .facts .k { font-size: 12px; color: var(--muted); }
+  .facts .v { font-weight: 600; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn { min-height: 40px; display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 8px; font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid #C9C9C2; background: #fff; color: var(--ink); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.saved { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .empty { border-style: dashed; text-align: center; color: var(--muted); padding: 28px; }
+  h3 { margin: 0 0 8px; font-size: 15px; }
+  aside p, aside li { font-size: 14px; line-height: 1.5; color: #3A3A35; margin: 0; }
+  aside ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  aside li { display: flex; justify-content: space-between; gap: 8px; }
+  .soon { color: #6B4E00; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Lead Finder</div>
+      <h1 id="greeting">Today's leads</h1>
+      <div class="sub" id="updated">Loading…</div>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="card"><div class="stat-label">New today</div><div class="stat-num" id="s-new">–</div></div>
+    <div class="card"><div class="stat-label">Bids due in 2 weeks</div><div class="stat-num" id="s-soon">–</div></div>
+    <div class="card"><div class="stat-label">Saved by you</div><div class="stat-num" id="s-saved">–</div></div>
+    <div class="card"><div class="stat-label">Showing</div><div class="stat-num" id="s-shown">–</div></div>
+  </div>
+
+  <div class="layout">
+    <main>
+      <div class="card filters">
+        <div class="row"><span class="row-label">Trade</span><span class="row" id="f-trade"></span></div>
+        <div class="row"><span class="row-label">Source</span><span class="row" id="f-source"></span></div>
+        <div class="row"><span class="row-label">Show</span><span class="row" id="f-show"></span></div>
+      </div>
+      <div id="list" style="display:flex;flex-direction:column;gap:14px"></div>
+    </main>
+
+    <aside>
+      <section class="card">
+        <h3>Sources checked</h3>
+        <ul>
+          <li><span>SAM.gov (federal, WA)</span><span id="src-sam">daily</span></li>
+          <li><span>WEBS (state)</span><span>coming next</span></li>
+          <li><span>Edmonds · Shoreline · Snohomish Co.</span><span>coming next</span></li>
+        </ul>
+      </section>
+      <section class="card">
+        <h3>How "trade" is decided</h3>
+        <p>Painting: painting job codes, or words like paint, coating, repaint. Woodwork: carpentry, millwork, cabinets, trim, deck, siding, framing, doors.</p>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<script>
+// ---------- Small helpers ----------
+const $ = (id) => document.getElementById(id);
+const store = {
+  get(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch (e) { return fallback; } },
+  set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} }
+};
+function localDate(iso) {            // "2026-12-20" -> Date at local midnight
+  if (!iso) return null;
+  const [y, m, d] = iso.slice(0, 10).split("-").map(Number);
+  return new Date(y, m - 1, d);
+}
+function shortDate(iso) {
+  const d = localDate(iso);
+  return d ? d.toLocaleDateString(undefined, { month: "short", day: "numeric" }) : "—";
+}
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+// ---------- State ----------
+let data = { updated: null, leads: [] };
+let saved = store.get("lf-saved", {});
+let filters = store.get("lf-filters", { trade: "all", source: "all", show: "open" });
+
+function setFilter(key, value) {
+  filters[key] = value;
+  store.set("lf-filters", filters);
+  render();
+}
+
+function chips(containerId, key, options) {
+  const box = $(containerId);
+  box.innerHTML = "";
+  for (const [value, label] of options) {
+    const b = el("button", "chip" + (filters[key] === value ? " on" : ""), label);
+    b.type = "button";
+    b.onclick = () => setFilter(key, value);
+    box.appendChild(b);
+  }
+}
+
+// ---------- Drawing the page ----------
+function render() {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const in14 = new Date(today); in14.setDate(in14.getDate() + 14);
+  const runDay = (data.updated || "").slice(0, 10);
+
+  const leads = data.leads.map((l) => {
+    const dl = localDate(l.deadline);
+    return { ...l, isNew: l.firstSeen === runDay, closed: dl && dl < today, soon: dl && dl >= today && dl <= in14 };
+  });
+
+  const groups = [...new Set(leads.map((l) => l.group))];
+  chips("f-trade", "trade", [["all", "All"], ["Painting", "Painting"], ["Woodwork", "Woodwork"]]);
+  chips("f-source", "source", [["all", "All"], ...groups.map((g) => [g, g])]);
+  chips("f-show", "show", [["open", "Open bids"], ["saved", "Saved"], ["everything", "Everything"]]);
+
+  const shown = leads.filter((l) =>
+    (filters.trade === "all" || l.trades.includes(filters.trade)) &&
+    (filters.source === "all" || l.group === filters.source) &&
+    (filters.show === "everything" || (filters.show === "saved" ? saved[l.id] : !l.closed))
+  );
+
+  $("s-new").textContent = leads.filter((l) => l.isNew).length;
+  $("s-soon").textContent = leads.filter((l) => l.soon).length;
+  $("s-saved").textContent = leads.filter((l) => saved[l.id]).length;
+  $("s-shown").textContent = shown.length;
+
+  const list = $("list");
+  list.innerHTML = "";
+  if (!shown.length) {
+    list.appendChild(el("div", "card empty", data.leads.length
+      ? "No leads match these filters. Try another trade or source."
+      : "No leads yet. They appear after the first morning run."));
+    return;
+  }
+
+  for (const l of shown) {
+    const card = el("article", "card lead");
+
+    const tags = el("div", "tags");
+    tags.appendChild(el("span", "tag src", l.source));
+    tags.appendChild(el("span", "tag", l.trades.join(" + ")));
+    if (l.noticeType) tags.appendChild(el("span", "tag", l.noticeType));
+    if (l.setAside) tags.appendChild(el("span", "tag", l.setAside));
+    if (l.isNew) tags.appendChild(el("span", "tag new", "New today"));
+    card.appendChild(tags);
+
+    const top = el("div", "lead-top");
+    const left = el("div");
+    left.style.flex = "1 1 320px";
+    left.appendChild(el("h2", "", l.title));
+    left.appendChild(el("div", "meta", l.agency + " · " + l.place));
+    top.appendChild(left);
+    const facts = el("div", "facts");
+    const f1 = el("div"); f1.append(el("span", "k", "Posted"), el("span", "v", shortDate(l.posted)));
+    const f2 = el("div"); f2.append(el("span", "k", l.closed ? "Closed" : "Bids due"), el("span", "v" + (l.soon ? " soon" : ""), shortDate(l.deadline)));
+    facts.append(f1, f2);
+    top.appendChild(facts);
+    card.appendChild(top);
+
+    const actions = el("div", "actions");
+    if (l.link) {
+      const a = el("a", "btn primary", "View details");
+      a.href = l.link; a.target = "_blank"; a.rel = "noopener";
+      actions.appendChild(a);
+    }
+    const s = el("button", "btn" + (saved[l.id] ? " saved" : ""), saved[l.id] ? "Saved" : "Save");
+    s.type = "button";
+    s.onclick = () => { saved[l.id] = !saved[l.id]; if (!saved[l.id]) delete saved[l.id]; store.set("lf-saved", saved); render(); };
+    actions.appendChild(s);
+    card.appendChild(actions);
+
+    list.appendChild(card);
+  }
+}
+
+// ---------- Start ----------
+const hour = new Date().getHours();
+$("greeting").textContent = (hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening") + " — here are your leads";
+
+fetch("leads.json?t=" + Date.now())
+  .then((r) => r.json())
+  .then((json) => {
+    data = json;
+    $("updated").textContent = json.updated
+      ? "Painting and woodwork · Last checked " + new Date(json.updated).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })
+      : "Painting and woodwork · Waiting for the first run";
+    render();
+  })
+  .catch(() => { $("updated").textContent = "Couldn't load leads right now. Try again in a minute."; render(); });
+</script>
+</body>
+</html>
