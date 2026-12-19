@@ -1,57 +1,6 @@
 {
- "updated": "2026-12-18T14:06+00:00",
+ "updated": "2026-12-19T13:52+00:00",
  "leads": [
-  {
-   "id": "sam-e704ad0e70e54c5bae3a06df7251d4d0",
-   "title": "FRAMING ALUMINUM",
-   "agency": "Dept Of Defense \u00b7 Dla Maritime - Puget Sound",
-   "place": "Bremerton, WA",
-   "source": "SAM.gov",
-   "group": "Federal",
-   "trades": [
-    "Woodwork"
-   ],
-   "noticeType": "Solicitation",
-   "setAside": "Small Business Set Aside - Total",
-   "posted": "2026-12-03",
-   "deadline": "2026-12-04",
-   "link": "https://sam.gov/workspace/contract/opp/e704ad0e70e54c5bae3a06df7251d4d0/view",
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "sam-9a5ca4a2a653469ba58036eb4641439b",
-   "title": "FRAMING ALUMINUM",
-   "agency": "Dept Of Defense \u00b7 Dla Maritime - Puget Sound",
-   "place": "Bremerton, WA",
-   "source": "SAM.gov",
-   "group": "Federal",
-   "trades": [
-    "Woodwork"
-   ],
-   "noticeType": "Solicitation",
-   "setAside": "Small Business Set Aside - Total",
-   "posted": "2026-12-03",
-   "deadline": "2026-12-04",
-   "link": "https://sam.gov/workspace/contract/opp/9a5ca4a2a653469ba58036eb4641439b/view",
-   "firstSeen": "2026-12-18"
-  },
-  {
-   "id": "sam-adb98b0cc7644210b124fb1362908fb7",
-   "title": "Brand Name OEM \"American Industrial Hygiene Association\" - Proficiency Test, Environmental Lead Proficiency Analytical Testing Material in Paint (ELPAT)",
-   "agency": "Dept Of Defense \u00b7 Navsup Flt Log Ctr Puget Sound",
-   "place": "Washington",
-   "source": "SAM.gov",
-   "group": "Federal",
-   "trades": [
-    "Painting"
-   ],
-   "noticeType": "Sources Sought",
-   "setAside": "Small Business Set Aside - Total",
-   "posted": "2026-12-01",
-   "deadline": "2026-12-04",
-   "link": "https://sam.gov/workspace/contract/opp/adb98b0cc7644210b124fb1362908fb7/view",
-   "firstSeen": "2026-12-18"
-  },
   {
    "id": "sam-1af2e2f7024c433fa333dc71687939dc",
    "title": "OEM Deck Crane Cable Reel Service Kits",
