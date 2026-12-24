@@ -1,23 +1,6 @@
 {
- "updated": "2026-12-23T14:17+00:00",
+ "updated": "2026-12-24T14:13+00:00",
  "leads": [
-  {
-   "id": "sam-80aacaee0db14b9bb63d48e84ddf120b",
-   "title": "PAINT SYSTEM",
-   "agency": "Dept Of Defense \u00b7 Dla Maritime - Puget Sound",
-   "place": "Bremerton, WA",
-   "source": "SAM.gov",
-   "group": "Federal",
-   "trades": [
-    "Painting"
-   ],
-   "noticeType": "Solicitation",
-   "setAside": "Small Business Set Aside - Total",
-   "posted": "2026-12-07",
-   "deadline": "2026-12-09",
-   "link": "https://sam.gov/workspace/contract/opp/80aacaee0db14b9bb63d48e84ddf120b/view",
-   "firstSeen": "2026-12-18"
-  },
   {
    "id": "sam-b3bafed471e94618b77cced983c4b801",
    "title": "ROLLER CURTAIN DOOR REPLACEMENT PARTS",
