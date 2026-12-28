@@ -85,8 +85,8 @@
       <section class="card">
         <h3>Sources checked</h3>
         <ul>
-          <li><span>SAM.gov (federal, WA)</span><span id="src-sam">daily</span></li>
-          <li><span>WEBS (state)</span><span>coming next</span></li>
+          <li><span>SAM.gov (federal, WA)</span><span id="src-SAM.gov">daily</span></li>
+          <li><span>WEBS (state)</span><span id="src-WEBS">daily</span></li>
           <li><span>Edmonds · Shoreline · Snohomish Co.</span><span>coming next</span></li>
         </ul>
       </section>
@@ -124,6 +124,7 @@ function el(tag, cls, text) {
 // ---------- State ----------
 let data = { updated: null, leads: [] };
 let saved = store.get("lf-saved", {});
+let dismissed = store.get("lf-dismissed", {});
 let filters = store.get("lf-filters", { trade: "all", source: "all", show: "open" });
 
 function setFilter(key, value) {
@@ -157,16 +158,19 @@ function render() {
   const groups = [...new Set(leads.map((l) => l.group))];
   chips("f-trade", "trade", [["all", "All"], ["Painting", "Painting"], ["Woodwork", "Woodwork"]]);
   chips("f-source", "source", [["all", "All"], ...groups.map((g) => [g, g])]);
-  chips("f-show", "show", [["open", "Open bids"], ["saved", "Saved"], ["everything", "Everything"]]);
+  chips("f-show", "show", [["open", "Open bids"], ["saved", "Saved"], ["dismissed", "Dismissed"], ["everything", "Everything"]]);
 
   const shown = leads.filter((l) =>
     (filters.trade === "all" || l.trades.includes(filters.trade)) &&
     (filters.source === "all" || l.group === filters.source) &&
-    (filters.show === "everything" || (filters.show === "saved" ? saved[l.id] : !l.closed))
+    (filters.show === "everything" ||
+     (filters.show === "saved" && saved[l.id]) ||
+     (filters.show === "dismissed" && dismissed[l.id]) ||
+     (filters.show === "open" && !l.closed && !dismissed[l.id]))
   );
 
-  $("s-new").textContent = leads.filter((l) => l.isNew).length;
-  $("s-soon").textContent = leads.filter((l) => l.soon).length;
+  $("s-new").textContent = leads.filter((l) => l.isNew && !dismissed[l.id]).length;
+  $("s-soon").textContent = leads.filter((l) => l.soon && !dismissed[l.id]).length;
   $("s-saved").textContent = leads.filter((l) => saved[l.id]).length;
   $("s-shown").textContent = shown.length;
 
@@ -174,7 +178,7 @@ function render() {
   list.innerHTML = "";
   if (!shown.length) {
     list.appendChild(el("div", "card empty", data.leads.length
-      ? "No leads match these filters. Try another trade or source."
+      ? (filters.show === "dismissed" ? "Nothing dismissed yet." : "No leads match these filters. Try another trade or source.")
       : "No leads yet. They appear after the first morning run."));
     return;
   }
@@ -213,6 +217,11 @@ function render() {
     s.type = "button";
     s.onclick = () => { saved[l.id] = !saved[l.id]; if (!saved[l.id]) delete saved[l.id]; store.set("lf-saved", saved); render(); };
     actions.appendChild(s);
+    const d = el("button", "btn", dismissed[l.id] ? "Restore" : "Dismiss");
+    d.type = "button";
+    d.title = dismissed[l.id] ? "Put this lead back in your list" : "Hide this lead — find it again under Show: Dismissed";
+    d.onclick = () => { if (dismissed[l.id]) delete dismissed[l.id]; else dismissed[l.id] = true; store.set("lf-dismissed", dismissed); render(); };
+    actions.appendChild(d);
     card.appendChild(actions);
 
     list.appendChild(card);
@@ -230,6 +239,10 @@ fetch("leads.json?t=" + Date.now())
     $("updated").textContent = json.updated
       ? "Painting and woodwork · Last checked " + new Date(json.updated).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })
       : "Painting and woodwork · Waiting for the first run";
+    for (const [name, s] of Object.entries(json.sources || {})) {
+      const cell = document.getElementById("src-" + name);
+      if (cell) cell.textContent = s.ok ? "OK" : "Problem — check Actions";
+    }
     render();
   })
   .catch(() => { $("updated").textContent = "Couldn't load leads right now. Try again in a minute."; render(); });
